@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Pet Corner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1 class="title">Pixel Pet Corner</h1>
+        <p class="subtitle">右下のドット絵コンパニオン</p>
+      </div>
+      <label class="switch" title="表示切替">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="label">動物を選ぶ</span>
+        <button id="open-editor-btn" class="link-btn" type="button">カスタム作成</button>
+      </div>
+      <div id="animal-grid" class="animal-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="label">アクション</span>
+      </div>
+      <div class="action-grid">
+        <button type="button" class="action-btn" data-action="walk">おさんぽ</button>
+        <button type="button" class="action-btn" data-action="eat">おやつ</button>
+        <button type="button" class="action-btn" data-action="dance">ダンス</button>
+        <button type="button" class="action-btn" data-action="pet">なでる</button>
+        <button type="button" class="action-btn" data-action="stretch">のび</button>
+        <button type="button" class="action-btn" data-action="sleep">うたたね</button>
+      </div>
+    </section>
+
+    <section class="section controls">
+      <div class="control-item">
+        <div class="control-label">
+          <span>サイズ</span>
+          <span id="size-value">72px</span>
+        </div>
+        <input type="range" id="size-range" min="48" max="144" step="24" />
+      </div>
+
+      <div class="control-item">
+        <div class="control-label">
+          <span>おさんぽ範囲</span>
+          <span id="walk-value">180px</span>
+        </div>
+        <input type="range" id="walk-range" min="0" max="360" step="20" />
+      </div>
+
+      <div class="control-item">
+        <div class="control-label">
+          <span>不透明度</span>
+          <span id="opacity-value">96%</span>
+        </div>
+        <input type="range" id="opacity-range" min="30" max="100" step="5" />
+      </div>
+
+      <div class="control-item">
+        <div class="control-label">
+          <span>動きのテンポ</span>
+        </div>
+        <div class="segmented" id="speed-group">
+          <button type="button" class="seg-btn" data-speed="slow">ゆっくり</button>
+          <button type="button" class="seg-btn" data-speed="normal">ふつう</button>
+          <button type="button" class="seg-btn" data-speed="fast">げんき</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="mute-site-btn" class="secondary-btn" type="button">このサイトでは非表示にする</button>
+      <p class="hint">クリックでなでる / ダブルクリックで寝る・起きる / ドラッグで移動</p>
+    </footer>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

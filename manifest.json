@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Pixel Pet Corner",
+  "version": "2.0.0",
+  "description": "画面右下に24x24の高精細ドット絵の動物を表示し、お散歩・おやつ・ダンス・ストレッチ・うたたねで癒しを与える軽量拡張機能です。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pixel Pet Corner",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "sprites.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "author": "USIA2525"
+}

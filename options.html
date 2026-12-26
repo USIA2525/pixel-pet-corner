@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Pet Corner - カスタム動物エディタ</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1>カスタム動物エディタ (24x24)</h1>
+        <p class="desc">24x24のドット絵を描くか、手元の透過PNG/GIF画像をアップロードして右下に表示できます。</p>
+      </div>
+      <div class="status" id="status-msg"></div>
+    </header>
+
+    <div class="layout">
+      <section class="panel editor-panel">
+        <div class="toolbar">
+          <div class="frame-tabs">
+            <button type="button" class="tab-btn active" data-frame="1">フレーム 1 (基本)</button>
+            <button type="button" class="tab-btn" data-frame="2">フレーム 2 (動き)</button>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="mini-btn" id="copy-frame-btn">1を2へコピー</button>
+            <button type="button" class="mini-btn" id="clear-frame-btn">クリア</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="pixel-canvas" width="384" height="384"></canvas>
+        </div>
+
+        <div class="palette-bar">
+          <div class="swatches" id="swatches"></div>
+          <label class="color-picker-wrap">
+            <span>自由色</span>
+            <input type="color" id="custom-color" value="#3a251d" />
+          </label>
+          <button type="button" class="mini-btn" id="eraser-btn">消しゴム</button>
+        </div>
+
+        <div class="save-row">
+          <button type="button" class="primary-btn" id="save-grid-btn">このドット絵を保存して使う</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>アニメーションプレビュー</h2>
+          <div class="preview-box">
+            <canvas id="preview-canvas" width="96" height="96"></canvas>
+          </div>
+          <p class="small-note">フレーム1とフレーム2を交互に再生します。</p>
+        </section>
+
+        <section class="panel">
+          <h2>PNG / GIF画像から設定</h2>
+          <p class="small-note">透過PNGのドット絵など、任意の画像をそのまま右下の動物として設定できます。</p>
+          <input type="file" id="image-upload" accept="image/png,image/webp,image/gif" />
+          <button type="button" class="secondary-btn" id="save-image-btn" disabled>アップロード画像を使う</button>
+        </section>
+
+        <section class="panel">
+          <h2>テンプレートから読み込む</h2>
+          <p class="small-note">内蔵の24x24動物をベースに色や形をアレンジできます。</p>
+          <div class="template-row">
+            <select id="template-select"></select>
+            <button type="button" class="mini-btn" id="load-template-btn">読み込み</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="sprites.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
