@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Pixel Pet Corner",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "author": "USIA2525",
-  "description": "画面右下に32x32の高精細ドット絵の動物を表示し、お散歩・おやつ・ダンス・ストレッチ・うたたねで癒しを与える軽量拡張機能です。",
+  "description": "画面右下に48x48のデフォルメ高精細ドット絵の動物を表示し、24フレームの細かいアニメーションで癒しを与える軽量拡張機能です。",
   "permissions": [
     "storage",
     "activeTab"
