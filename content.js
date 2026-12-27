@@ -1,6 +1,7 @@
 // Pixel Pet Corner v2 - Rich autonomous animations & Shadow DOM companion
 (() => {
   if (window.top !== window.self) return;
+  if (!(document instanceof HTMLDocument) || !document.body) return;
   if (document.getElementById("pixel-pet-corner-host")) return;
 
   const { ANIMALS, DEFAULT_SETTINGS, drawGridToCanvas, drawParticle } = window.PixelPetSprites;
@@ -36,6 +37,7 @@
   };
 
   const host = document.createElement("div");
+  if (!host || !host.style || typeof host.attachShadow !== "function") return;
   host.id = "pixel-pet-corner-host";
   host.style.cssText = [
     "position: fixed",
