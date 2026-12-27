@@ -32,12 +32,12 @@
       btn.className = `animal-card${settings.animalId === id ? " active" : ""}`;
 
       const cv = document.createElement("canvas");
-      cv.width = 48;
-      cv.height = 48;
+      cv.width = 64;
+      cv.height = 64;
       const ctx = cv.getContext("2d");
       ctx.imageSmoothingEnabled = false;
       const grid = data.frames.idle1;
-      drawGridToCanvas(ctx, grid, data.palette, 48 / grid.length, 0, 0, false);
+      drawGridToCanvas(ctx, grid, data.palette, 64 / grid.length, 0, 0, false);
 
       const name = document.createElement("span");
       name.className = "animal-name";

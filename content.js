@@ -76,8 +76,8 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       display: block;
-      /* Soft warm halo so dark-outline pixel art pops cleanly on dark sites like YouTube */
-      filter: drop-shadow(0 0 1.5px rgba(255, 250, 242, 0.55)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+      /* Crisp grounded drop-shadow without blurring pixel edges */
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.26));
     }
     .pet-tip {
       position: absolute;
