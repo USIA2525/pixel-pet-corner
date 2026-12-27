@@ -1,0 +1,54 @@
+name: Release Extension Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate manifest and scripts
+        run: |
+          python3 -c 'import json; json.load(open("manifest.json", encoding="utf-8"))'
+          for f in *.js; do
+            node --check "$f"
+          done
+
+      - name: Build release ZIP archive
+        id: pkg
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            VER="$(python3 -c 'import json; print(json.load(open("manifest.json", encoding="utf-8"))["version"])')"
+            TAG="v${VER}"
+          fi
+          ZIP_NAME="pixel-pet-corner-${TAG}.zip"
+          mkdir -p dist/pixel-pet-corner
+          cp -r manifest.json sprites.js content.js popup.html popup.css popup.js options.html options.css options.js icons README.md LICENSE dist/pixel-pet-corner/
+          (cd dist && zip -r "../${ZIP_NAME}" pixel-pet-corner)
+          sha256sum "${ZIP_NAME}" > "${ZIP_NAME}.sha256"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.pkg.outputs.tag }}"
+          ZIP_NAME="${{ steps.pkg.outputs.zip_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP_NAME" "${ZIP_NAME}.sha256" --clobber
+          else
+            gh release create "$TAG" "$ZIP_NAME" "${ZIP_NAME}.sha256" \
+              --title "Pixel Pet Corner ${TAG}" \
+              --generate-notes
+          fi
