@@ -1,4 +1,4 @@
-// Pixel Pet Corner v4 - Fine multi-frame chibi animations & Shadow DOM companion
+// Pixel Pet Corner v4.1 - 37-frame fine mochi-chibi animations & Shadow DOM companion
 (() => {
   if (window.top !== window.self) return;
   if (!(document instanceof HTMLDocument) || !document.body) return;
@@ -76,7 +76,7 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       display: block;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.24));
     }
     .pet-tip {
       position: absolute;
@@ -173,7 +173,7 @@
 
   function toggleSleep() {
     if (state.mode === "sleep") {
-      enterMode("stretch", 2100, "ふあ〜 のび");
+      enterMode("stretch", 2200, "ふあ〜 のび");
       spawnParticle("sparkle");
     } else {
       enterMode("sleep", 12000, "おやすみ");
@@ -206,7 +206,7 @@
 
   function pickNextMode() {
     if (state.mode === "sleep") {
-      enterMode("stretch", 2100);
+      enterMode("stretch", 2200);
       spawnParticle("sparkle");
       return;
     }
@@ -292,13 +292,13 @@
     if (state.blinkTimer <= 0) {
       if (state.blinkStage === 0) {
         state.blinkStage = 1;
-        state.blinkTimer = 60;
+        state.blinkTimer = 55;
       } else if (state.blinkStage === 1) {
         state.blinkStage = 2;
-        state.blinkTimer = 115;
+        state.blinkTimer = 110;
       } else if (state.blinkStage === 2) {
         state.blinkStage = 3;
-        state.blinkTimer = 60;
+        state.blinkTimer = 55;
       } else {
         state.blinkStage = 0;
         state.blinkTimer = 2100 + Math.random() * 3200;
@@ -392,41 +392,44 @@
 
   function selectFrameKey() {
     if (state.mode === "walk") {
-      const seq = ["walk1", "walk2", "walk3", "walk4"];
-      return seq[Math.floor(state.frameTick / 150) % 4];
+      const seq = ["walk1", "walk2", "walk3", "walk4", "walk5", "walk6"];
+      return seq[Math.floor(state.frameTick / 115) % seq.length];
     }
     if (state.mode === "dash") {
-      const seq = ["walk1", "walk2", "walk3", "walk4"];
-      return seq[Math.floor(state.frameTick / 85) % 4];
+      const seq = ["walk1", "walk2", "walk3", "walk4", "walk5", "walk6"];
+      return seq[Math.floor(state.frameTick / 68) % seq.length];
     }
     if (state.mode === "groom") {
-      const seq = ["groom1", "groom2", "groom1", "idle1"];
-      return seq[Math.floor(state.frameTick / 320) % 4];
+      const seq = ["groom1", "groom2", "groom3", "groom4"];
+      return seq[Math.floor(state.frameTick / 250) % seq.length];
     }
     if (state.mode === "eat") {
-      const seq = ["eat1", "eat2", "eat3", "eat2"];
-      return seq[Math.floor(state.frameTick / 230) % 4];
+      const seq = ["eat1", "eat2", "eat3", "eat4"];
+      return seq[Math.floor(state.frameTick / 195) % seq.length];
     }
     if (state.mode === "sleep") {
-      const seq = ["sleep1", "sleep2", "sleep3", "sleep2"];
-      return seq[Math.floor(state.frameTick / 620) % 4];
+      const seq = ["sleep1", "sleep2", "sleep3", "sleep4"];
+      return seq[Math.floor(state.frameTick / 520) % seq.length];
     }
     if (state.mode === "happy") {
-      return Math.floor(state.frameTick / 220) % 2 === 0 ? "happy1" : "happy2";
+      const seq = ["happy1", "happy2", "happy3", "happy4"];
+      return seq[Math.floor(state.frameTick / 130) % seq.length];
     }
     if (state.mode === "stretch") {
       const ratio = state.modeTimer / Math.max(1, state.modeDuration);
-      return ratio < 0.22 || ratio > 0.82 ? "stretch1" : "stretch2";
+      if (ratio < 0.18 || ratio > 0.84) return "stretch1";
+      if (ratio < 0.36 || ratio > 0.68) return "stretch2";
+      return "stretch3";
     }
     if (state.mode === "dance") {
-      const seq = ["dance1", "idle1", "dance2", "idle1"];
-      return seq[Math.floor(state.frameTick / 210) % 4];
+      const seq = ["dance1", "dance2", "dance3", "dance4"];
+      return seq[Math.floor(state.frameTick / 155) % seq.length];
     }
-    // Fine idle: 3-stage blink + 4-stage ear twitch / tail sway / breathing
-    if (state.blinkStage === 1 || state.blinkStage === 3) return "blink_half";
-    if (state.blinkStage === 2) return "blink_full";
-    const idleSeq = ["idle1", "idle2", "idle3", "idle4"];
-    return idleSeq[Math.floor(state.frameTick / 420) % 4];
+    // Fine idle: 3-stage blink + 6-frame smooth ear twitch / sinusoidal tail wave / breath
+    if (state.blinkStage === 1 || state.blinkStage === 3) return "blink1";
+    if (state.blinkStage === 2) return "blink2";
+    const idleSeq = ["idle1", "idle2", "idle3", "idle4", "idle5", "idle6"];
+    return idleSeq[Math.floor(state.frameTick / 320) % idleSeq.length];
   }
 
   function render() {
@@ -454,13 +457,13 @@
     );
     ctx.fill();
 
-    // Smooth micro-motion offsets complementing the 24 pixel frames
+    // Subtle micro-motion offsets complementing the 37 pixel frames
     if (state.mode === "happy") {
-      baseY -= Math.abs(Math.sin(state.hopPhase)) * Math.max(4, settings.size * 0.10);
+      baseY -= Math.abs(Math.sin(state.hopPhase)) * Math.max(4, settings.size * 0.09);
     } else if (state.mode === "dance") {
-      baseY -= Math.abs(Math.sin(state.hopPhase)) * Math.max(3, settings.size * 0.06);
+      baseY -= Math.abs(Math.sin(state.hopPhase)) * Math.max(2, settings.size * 0.05);
     } else if (state.mode === "dash") {
-      baseY -= Math.abs(Math.sin(state.frameTick * 0.025)) * Math.max(3, settings.size * 0.05);
+      baseY -= Math.abs(Math.sin(state.frameTick * 0.025)) * Math.max(2, settings.size * 0.04);
     }
 
     const flipX = !state.facingLeft;
